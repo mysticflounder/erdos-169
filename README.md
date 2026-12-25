@@ -25,7 +25,13 @@ The full proof is in [`proof.md`](proof.md). Supporting programs and certificate
 - It was then checked line by line by independent AI referee agents (same model family), whose reports are included:
 - `referee/0169-proof1.json`: verdict **confirmed**, scope `special_case_or_variant`
 - No human has refereed this proof. "PROVEN" above means that every AI referee confirmed it; it is not peer review.
-- The referees searched for earlier work (local library, arXiv, the web, the problem page where reachable); their reports name no earlier source for this result. Those searches were not exhaustive. If you know of earlier work, please open an issue.
+- Earlier and related work: see the next section, which quotes the referees and the proof. Their searches were limited (they say where), so this is not a claim of priority. If you know of earlier work, please open an issue.
+
+## Earlier and related work
+
+> Novelty: two web searches, the local library and the problem's comment thread showed no earlier bound with a constant above 1/2 The web-search quota ran out before a third query, so this is a limited search and not a proof of novelty
+>
+> (`referee/0169-proof1.json`)
 
 ## Licence
 
