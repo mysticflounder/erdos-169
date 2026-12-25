@@ -1,4 +1,6 @@
-# Erdős Problem #169: a result from the December 2026 sweep
+# Erdős Problem #169: liminf f(k)/log W(k) ≥ 1, a constant above 1/2
+
+A result from the December 2026 sweep of the Erdős problems.
 
 Problem page: https://www.erdosproblems.com/169
 
