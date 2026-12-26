@@ -1,6 +1,6 @@
 # Problem 169: f(k) ≥ (1 − o(1)) log W(k)
 
-Status of every numbered statement below: PROVEN (1 referee report, all confirmed: verify/0169-proof1.json).
+The [original AI referee report](referee/0169-proof1.json) covers the numbered statements. See the [Lean proof guide](FORMALIZATION.md) for machine-checked proofs and stronger bounds, and [earlier work](PRIOR_ART.md) for the priority discussion.
 
 ## Statement
 
@@ -27,15 +27,15 @@ f(k)/log W(k) ≥ 1 on 29 November 2026, and J. Nistal and Dugongue have error
 terms of order k^{−1/4} and k^{−1/2}. The README compares all sources found.
 
 **Theorem 3 (product bound).** Let r_k(N) be the largest size of a k-AP-free
-subset of {1,…,N}. Let G ≥ 2, k ≥ 16G⁴, N₁, N₂ ≥ 1 and M = ⌈G N₁/(G−1)⌉. Then
+subset of {1,…,N}. Let G ≥ 2, k ≥ 16G⁴ and N₁, N₂ ≥ 1 be integers, and set M = ⌈G N₁/(G−1)⌉. Then
 r_k(M N₂) ≥ (1 − 1/(2G)) r_k(N₁) r_k(N₂).
 
 ## 1. The product lemma
 
-Fix G ≥ 2. For each prime ℓ ≤ 2G let P_ℓ be the smallest power of ℓ with
+Fix an integer G ≥ 2. For each prime ℓ ≤ 2G let P_ℓ be the smallest power of ℓ with
 P_ℓ ≥ 4G². Then P_ℓ < 4G²ℓ ≤ 8G³. Put Q = 32G³, so Q ≥ 4P_ℓ for every ℓ.
 
-**Lemma 1.** Let k ≥ 16G⁴ and N ≥ 1, and let M be an integer with
+**Lemma 1.** Let k ≥ 16G⁴ and N ≥ 1 be integers, and let M be an integer with
 M − N ≥ M/G. Let A ⊂ {0,…,N−1} be k-AP-free and let Z be a k-AP-free set of
 nonnegative integers. For each prime ℓ ≤ 2G let c_ℓ be an integer, and let Z*
 be the set of z ∈ Z with z ≢ c_ℓ (mod P_ℓ) for all primes ℓ ≤ 2G. Then
@@ -166,10 +166,10 @@ choice |Z*| ≥ (1 − 1/(2G)) r_k(N₂). The set S of Lemma 1 lies in
    θ close to 1/2 and gives f(k) ≥ (2/3 − o(1)) log W(k) at once, for every
    k ≥ 3 (with M = 2N, Lemma 1 without deletion is Walker's Proposition 1.1
    and Theorem 1.2).
-2. The method does not reach a constant above 1. If both colour classes have
-   density 1/2 at all scales, then h_1 = h_2 = (1/2) log N, δ_1 = 1/2, and the
-   n-digit part of the construction has density about 2^{−n}; the total is
-   (1/2 + 1/4 + 1/8 + …) log N = log N.
+2. A symmetric heuristic explains the constant 1. If each colour has roughly
+   half the digits and half of the total harmonic sum H_{N−1}, the successive
+   terms in the model contribute about (1/2 + 1/4 + 1/8 + …) log N = log N.
+   This calculation does not rule out an improvement.
 
 ## 5. Sources and machine check
 
