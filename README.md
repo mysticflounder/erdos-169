@@ -1,4 +1,4 @@
-# Erdős Problem #169: liminf f(k)/log W(k) ≥ 1, a constant above 1/2
+# Erdős Problem #169: liminf f(k)/log W_r(k) ≥ 1/(r−1) for every fixed r
 
 A result from the December 2026 sweep of the Erdős problems.
 
@@ -30,6 +30,8 @@ The full proof is in [`proof.md`](proof.md). Supporting programs and certificate
 - Earlier and related work: see the next section, which quotes the referees and the proof. Their searches were limited (they say where), so this is not a claim of priority. If you know of earlier work, please open an issue.
 
 ## Earlier and related work
+
+The two-colour statements were proved earlier: the darbybailey Lean packet has `TWO_THIRDS` (f(k) > (2/3) log W(k), commit 2026-11-29), `fourth_root_ratio` (R(k) ≥ 1 − 10/k^(1/4) for k ≥ 10000) and `Erdos169.unit_liminf` (liminf f(k)/log W(k) ≥ 1); mnn31 (Lean, 2026-12-02), Golden_bootstrap and Dugongue also have two-colour bounds. What is new here is the bound for r ≥ 3 colours and the product lemma. The referee quote below predates this check.
 
 > Novelty: two web searches, the local library and the problem's comment thread showed no earlier bound with a constant above 1/2 The web-search quota ran out before a third query, so this is a limited search and not a proof of novelty
 >
