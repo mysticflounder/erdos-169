@@ -22,6 +22,10 @@ liminf_{k→∞} f(k)/log W_r(k) ≥ 1/(r−1).
 The trivial constants, from taking the colour class with the largest harmonic
 sum, are 1/2 and 1/r.
 
+The two-colour statements are not new: D. Bailey McDonough proved liminf
+f(k)/log W(k) ≥ 1 on 29 November 2026, and J. Nistal and Dugongue have error
+terms of order k^{−1/4} and k^{−1/2}. The README compares all sources found.
+
 **Theorem 3 (product bound).** Let r_k(N) be the largest size of a k-AP-free
 subset of {1,…,N}. Let G ≥ 2, k ≥ 16G⁴, N₁, N₂ ≥ 1 and M = ⌈G N₁/(G−1)⌉. Then
 r_k(M N₂) ≥ (1 − 1/(2G)) r_k(N₁) r_k(N₂).
