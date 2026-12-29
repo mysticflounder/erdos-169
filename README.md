@@ -1,5 +1,7 @@
 # Erdős problem 169 · whole-block deletion and reciprocal sums
 
+Version 1.0.0, 29 December 2026.
+
 **Partial result.** For each fixed r ≥ 2 we prove
 
     liminf as k → ∞ of f(k) / log Wᵣ(k) ≥ 1/(r−1).
@@ -29,7 +31,7 @@ This last bound is informative for s > 64. See the [proof guide and theorem map]
 
 ## Verification
 
-The [original argument](proof.md) gives the bounds with k ≥ 16G⁴. It was written by an AI agent (Claude Opus 5.6, Anthropic) during a sweep on 24 December 2026. The [single AI referee report](referee/0169-proof1.json) records the original review. The Lean development uses a shorter stride argument and a finite supremum argument, and proves additional results. The C and Python programs are separate diagnostic checks.
+The [original argument](proof.md) gives the bounds with k ≥ 16G⁴. It was written by an AI agent (Claude Opus 5.6, Anthropic) during a sweep on 24 December 2026. The [single AI referee report](referee/0169-proof1.json) records the original review. The whole-block deletion results and the Lean development were written by an AI agent (ChatGPT 6.3 Astra Pro, OpenAI) in [pull request #2](https://github.com/mysticflounder/erdos-169/pull/2); the referee report does not cover them. The Lean development uses a shorter stride argument and a finite supremum argument, and proves additional results. The C and Python programs are separate diagnostic checks.
 
 With [Elan](https://github.com/leanprover/elan) installed, run the following in the repository root. The first command fetches the Mathlib cache for the imports used here.
 
@@ -42,7 +44,7 @@ The toolchain and dependencies are pinned. The check builds the library and insp
 
 ## Earlier work
 
-The two-colour estimates have predecessors. Earlier modular sieves also yield the original finite multicolour and numerical product bounds by the deductions in [Earlier work](PRIOR_ART.md). We make no priority claim for those consequences. The [novelty discussion](https://github.com/mysticflounder/erdos-169/issues/1) distinguishes the preservation property from the inequalities and records the limits of the search.
+The two-colour estimates have predecessors. The r-colour lower limit also follows from Lemmas 1 and 2 and Section 4 of [Koch's note](https://doi.org/10.5281/zenodo.24697572). Earlier modular sieves also yield the original finite multicolour and numerical product bounds by the deductions in [Earlier work](PRIOR_ART.md). We make no priority claim for those consequences. The [novelty discussion](https://github.com/mysticflounder/erdos-169/issues/1) distinguishes the preservation property from the inequalities and records the limits of the search.
 
 ## Licence
 
