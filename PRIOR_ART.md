@@ -6,7 +6,7 @@ Dates below refer to 2026. Write Hₙ for the nth harmonic number. In the multic
 
 ## The finite multicolour theorem from earlier work
 
-[Nistal, aiXiv:2612.05115v1](https://aixiv.online/abs/2612.05115), posted December 15, states his theorem for two colours. His first two lemmas give a direct proof with explicit estimates.
+[Nistal, aiXiv:2612.05115v1](https://aixiv.online/abs/2612.05115), posted December 15, states its theorem for two colours. The paper's first two lemmas give a direct proof with explicit estimates.
 
 Set N=Wᵣ(k)−1, X=N−1, Q=G and L=⌊k/(8G)⌋≥2G³. Choose the least integer b>(1+1/G)X congruent to 1 modulo G!. A random two-colouring of 2^(8G⁴−1) points has fewer than one expected monochromatic k-AP, since the number of possible endpoint pairs is at most 2^(16G⁴−2) and each progression is monochromatic with probability 2^(1−k). Thus N≥2^(8G⁴−1) and G!/N≤1/(2G), using G!≤G^G.
 
@@ -56,12 +56,51 @@ These two cases prove the numerical claim. They permit swapping factors, shiftin
 - J. Fox and C. Pohoata, [arXiv:1908.09905v2, p. 5, (2.2)](https://arxiv.org/pdf/1908.09905#page=5). The standard rₖ(2mn)≥rₖ(m)rₖ(n) bound. A direct implementation for one-based sets uses 2n(u−1)+v. Splitting the output interval gives a factor 1/2 at mn.
 - A. Walker, [arXiv:2203.06045v2, Prop. 1.1 and Thm. 1.2](https://arxiv.org/pdf/2203.06045#page=3). A radix greater than twice the diameter prevents wrapping. The modular alphabet lifts to a progression-free digit set. This is the classical digit construction cited in the manuscript.
 - J. Fox and Z. Hunter, [arXiv:2606.02541v1, Lemmas 2.10 and 4.1](https://arxiv.org/pdf/2606.02541#page=8). The first lemma meets wrapping progressions in prime cyclic groups under a size hypothesis. The second combines group colourings. Their stated conclusions differ from uniform deletion on arbitrary upper indices.
-- D. B. McDonough, [Lean packet, Nov 29](https://github.com/darbybailey/open-math-agents/tree/c237fd9c46ff1fa6b27bf0bd0a0fc50fad8217b0/erdos169-effective-lower-bounds). [Line 1254](https://github.com/darbybailey/open-math-agents/blob/c237fd9c46ff1fa6b27bf0bd0a0fc50fad8217b0/erdos169-effective-lower-bounds/Erdos169Progress.lean#L1254) gives the unit lower limit. Lines 1284 and 1961 transfer arbitrary alphabets. [Line 2201](https://github.com/darbybailey/open-math-agents/blob/c237fd9c46ff1fa6b27bf0bd0a0fc50fad8217b0/erdos169-effective-lower-bounds/Erdos169Progress.lean#L2201) gives 1−108/k^(1/3) for k≥1,728,000. This asymptotic error rate is stronger than the fourth-root rate, even though the constant is larger.
+- D. B. McDonough, [Lean packet, Nov 29](https://github.com/darbybailey/open-math-agents/tree/c237fd9c46ff1fa6b27bf0bd0a0fc50fad8217b0/erdos169-effective-lower-bounds). [Line 1254](https://github.com/darbybailey/open-math-agents/blob/c237fd9c46ff1fa6b27bf0bd0a0fc50fad8217b0/erdos169-effective-lower-bounds/Erdos169Progress.lean#L1254) gives the unit lower limit. Lines 1284 and 1961 transfer arbitrary alphabets. [Line 2201](https://github.com/darbybailey/open-math-agents/blob/c237fd9c46ff1fa6b27bf0bd0a0fc50fad8217b0/erdos169-effective-lower-bounds/Erdos169Progress.lean#L2201) gives 1−108/k^(1/3) for k≥1,728,000. This asymptotic error rate is stronger than the fourth-root rate, even though the constant is larger. [Line 1723](https://github.com/darbybailey/open-math-agents/blob/c237fd9c46ff1fa6b27bf0bd0a0fc50fad8217b0/erdos169-effective-lower-bounds/Erdos169Progress.lean#L1723), thin_transfer, needs b ≡ 1 only modulo the primes p ≤ Q. Applied to every colour class, it gives Theorem 1 for every admissible G from k ≥ 833,833 when r = 3, and line 1961 gives it once k is at least about (12.75r)¹². This is a further route to Theorem 1 for large k. CONJECTURED: checked by one AI agent, and conditional on the Lean lemmas.
 - mnn31, [Proof.lean, Dec 2, line 631](https://github.com/mnn31/erdos-169-palomar/blob/e5d3f4df02500e9413aa7b0e7b281cb0a0d8d9e3/Erdos169/Proof.lean#L631). States the strict two-thirds bound for every k≥3.
 - Dugongue, [HarmonicProgressions.md, Dec 21](https://github.com/Dugongue/MathProofs/blob/8e1ae9b962a306a97629777ba8a199647e0fd7cf/ErdosDirect/HarmonicProgressions.md). Informal proof with square-root error. Lines 71–83 give a per-class inequality. At N=Wᵣ(k)−1 the size condition still holds since Wᵣ≥W₂. Summing over r classes gives f≥(log Wᵣ−O(1))/(r−1+O(k⁻¹ᐟ²)). This is a deduction from the posted two-colour argument.
+- A. Henriksson, [Zenodo 10.5281/zenodo.25023020, Dec 9, version 1](https://doi.org/10.5281/zenodo.25023020).
+  - Theorem 1: for k ≥ 3, N ≥ 2 and an r-colouring of [1,N] with no monochromatic k-AP, f(k) ≥ (H_N − β)/(r − β(1 − 1/(k−1))) with β = N/(2N−1). Hence liminf f(k)/log Wᵣ(k) ≥ 2/(2r−1).
+  - This gives Theorem 1 for G = 2 and 3 at every k ≥ 16G⁴, and is the stronger bound for 256 ≤ k < 4096.
+  - PROVEN: checked by two AI agents, the second of which also checked Henriksson's proof.
+- B. L. Koch, [Zenodo 10.5281/zenodo.24697572, Nov 30, version 1.0](https://doi.org/10.5281/zenodo.24697572).
+  - Theorem 1 is the two-colour unit lower limit. Lemma 2 is a product lemma for a radix p ≡ 1 modulo lcm(1,…,⌈2/η⌉), for k large in terms of η.
+  - Applied to a colour class of density at least 1/r, Lemmas 1 and 2 and Section 4 give liminf f(k)/log Wᵣ(k) ≥ 1/(r−1). Koch does not state this.
+  - PROVEN: checked by two AI agents.
+- B. L. Koch, [Zenodo 10.5281/zenodo.25686831, Dec 27, version 2.0](https://doi.org/10.5281/zenodo.25686831). Later than the original proof. Two colours, f(k) ≥ (1 − O(k^(−1/2))) log W(k). Not checked here.
+- A. S. Donahue, [Zenodo 10.5281/zenodo.25241427, Dec 15, version 1.0.1](https://doi.org/10.5281/zenodo.25241427), filed under Erdős #142.
+  - Theorem thm:cantorM, writing L for its multiplier: if L ≥ 2, k ≥ L+2, d ≥ 0, 1 ≤ m ≤ 2^d and L·m·(k−1)^d ≤ (k−1−L)(k−2)^d, then (mL+1)·rₖ(N) ≤ (m+1)·rₖ(LN) for every N ≥ 1.
+  - Applied at most G times, it gives Theorem 3 whenever ⌈GN₁/(G−1)⌉ ≤ (4G²)^G. Together with quartic_sieve_transfer this is a second route to all of Theorem 3.
+  - CONJECTURED: checked by one AI agent.
+- J. Pollard (with OpenAI Codex), [Project Diderot, Nov 27](https://projectdiderot.com/papers/4d2b4f71-0035-4612-a67e-d0ed7ff74d7d). The appendix has the classical radix-2m product. Read by a word search of the text.
+- P. Morris, M. Ortega and J. Rué, [arXiv:2607.17746v1, Lemma 5.1](https://arxiv.org/abs/2607.17746).
+  - The lemma gives r_A(m)·r_A(n) ≲ r_A(mn), with a constant depending on the configuration A. They describe it as a generalisation of I. Z. Ruzsa, Acta Arith. 65 (1993), Theorem 6.3.
+  - It is weaker than Theorem 3.
+- lefttosolve2/open-math-agents, [erdos-169.R1.H1.lean at 8ee9c754ba](https://github.com/lefttosolve2/open-math-agents/blob/8ee9c754ba5f8b69b7fc144866f0dac8b1ff25e0/proofs/erdos-169.R1.H1.lean).
+  - A Lean proof of f(k) ≥ c·k^(3/2) for large k, with no comparison with log W(k).
+  - The file of Dec 12 was replaced on Dec 25 by @marksbuild's proof of the same bound.
 
 ## On the order of the exact-length product bound
 
 There is also a route to a relative error of order 1/√k for rₖ(nm) via earlier low-digit sieves. This is an informal deduction, with no claim that the earlier authors stated the bound or the explicit constant 64. Assume n ≥ m by symmetry. Let Q be the largest power of two ≤√k. When n≥(2Q)^(2Q+1), choose b≤n maximal with b≡1 modulo Q! and keep the low interval through the largest X with (1+1/Q)X<b. The crop costs O(1/Q) of the extremizer. In fact any subinterval of length O(n/D) contains at most O(rₖ(n)/D) of its elements for 2≤D≤Q. For large D, pack ⌊n/(2w)⌋ copies of an extremizer of length w=⌈Cn/D⌉ at spacing 2w inside [0,n), where C≥1 is a fixed bound on the interval length in units of n/D, using [Fox–Pohoata (2.2)](https://arxiv.org/pdf/1908.09905#page=5). The number of copies is below k. Bounded D follow trivially.
 
 In [Dugongue’s construction](https://github.com/Dugongue/MathProofs/blob/8e1ae9b962a306a97629777ba8a199647e0fd7cf/ErdosDirect/HarmonicProgressions.md#L25-L63), translate each modular hitting set uniformly within its modulus. Hitting every unit-step progression of the required length is preserved. Each dyadic band D lies in an interval of length O(n/D). Each prime in that band therefore costs O(rₖ(n) log k/k) in expectation, using the pointwise deletion bound O(D log k/k) inside the band. There are O(Q/log Q) pairs of a band and a prime by the elementary prime counting bound. The surviving alphabet is modularly k-AP-free, so multiply by the upper extremizer at radix b≤n. For smaller n, O(Q) base-p digits suffice as in the small-input case above. Thus the feature to evaluate separately is the **universal whole-block guarantee**, including its lower bound.
+
+## Search coverage
+
+The searches covered:
+- the local library;
+- arXiv, Hexagon and Project Diderot;
+- GitHub, erdosproblems.com (the problem page, the forum thread and the proof claims) and the Plasma AI wiki;
+- zbMATH Open, Zenodo, HAL, aiXiv and OpenAlex;
+- OEIS, the Erdős problem trackers, viXra and rxiv;
+- the open web, including MathOverflow;
+- the theorem-statement search engines TheoremSearch and Matlas.
+
+Papers judged from metadata only:
+- Gerver (1977), Rankin (1961), Salem and Spencer (1942) and Ruzsa (1993): the hosts refused the download or asked for payment.
+- Riddell (1969): no full-text link.
+- Gerver and Ramsey (1979): not retried after the refusal for Gerver.
+- Abbott and Liu (1972): not attempted.
+
+Wróblewski (1984) and 14 further papers were judged from their abstracts, which concern other questions: fixed small k, upper bounds for rₖ(N), and lower bounds for Wᵣ(k).

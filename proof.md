@@ -24,7 +24,9 @@ sum, are 1/2 and 1/r.
 
 The two-colour statements are not new: D. Bailey McDonough proved liminf
 f(k)/log W(k) ≥ 1 on 29 November 2026, and J. Nistal and Dugongue have error
-terms of order k^{−1/4} and k^{−1/2}. The README compares all sources found.
+terms of order k^{−1/4} and k^{−1/2}. By the deductions in
+[earlier work](PRIOR_ART.md), earlier modular sieves also give Theorem 1 for
+r ≥ 3 and Theorem 3. That file compares all sources found.
 
 **Theorem 3 (product bound).** Let r_k(N) be the largest size of a k-AP-free
 subset of {1,…,N}. Let G ≥ 2, k ≥ 16G⁴ and N₁, N₂ ≥ 1 be integers, and set M = ⌈G N₁/(G−1)⌉. Then
