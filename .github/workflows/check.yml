@@ -1,0 +1,32 @@
+name: check
+
+# Runs the two commands of the README's Verification section: fetch the Mathlib
+# cache for the imports used, then build the library and audit the axioms of the
+# results listed in Audit.lean (scripts/check.sh).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    name: lake build + axiom audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          set -euo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz \
+            | tar xz -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain "$(cat lean-toolchain)"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch the Mathlib cache for the imports used
+        run: lake exe cache get $(awk '/^import Mathlib/{print $2}' Erdos169/*.lean | sort -u)
+
+      - name: Build and audit axioms
+        run: bash scripts/check.sh

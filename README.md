@@ -31,7 +31,7 @@ This last bound is informative for s > 64. See the [proof guide and theorem map]
 
 ## Verification
 
-The [original argument](proof.md) gives the bounds with k ≥ 16G⁴. It was written by an AI agent (Claude Opus 5.6, Anthropic) during a sweep on 24 December 2026. The [single AI referee report](referee/0169-proof1.json) records the original review. The whole-block deletion results and the Lean development were written by an AI agent (ChatGPT 6.3 Astra Pro, OpenAI) in [pull request #2](https://github.com/mysticflounder/erdos-169/pull/2); the referee report does not cover them. The Lean development uses a shorter stride argument and a finite supremum argument, and proves additional results. The C and Python programs are separate diagnostic checks.
+The [original argument](proof.md) gives the bounds with k ≥ 16G⁴. The [PDF](paper/erdos-169.pdf) contains this argument and the [Lean proof guide](FORMALIZATION.md), typeset by `scripts/build-pdf.sh`. The argument was written by an AI agent (Claude Opus 5.6, Anthropic) during a sweep on 24 December 2026. The [single AI referee report](referee/0169-proof1.json) records the original review. The whole-block deletion results and the Lean development were written by an AI agent (ChatGPT 6.3 Astra Pro, OpenAI) in [pull request #2](https://github.com/mysticflounder/erdos-169/pull/2); the referee report does not cover them. The Lean development uses a shorter stride argument and a finite supremum argument, and proves additional results. The C and Python programs are separate diagnostic checks.
 
 With [Elan](https://github.com/leanprover/elan) installed, run the following in the repository root. The first command fetches the Mathlib cache for the imports used here.
 
@@ -40,7 +40,7 @@ lake exe cache get $(awk '/^import Mathlib/{print $2}' Erdos169/*.lean | sort -u
 bash scripts/check.sh
 ```
 
-The toolchain and dependencies are pinned. The check builds the library and inspects the transitive axioms of 20 results. No human peer review is claimed.
+The toolchain and dependencies are pinned. The check builds the library and inspects the transitive axioms of 20 results. The [CI workflow](.github/workflows/check.yml) runs the same two commands on every push to main. No human peer review is claimed.
 
 ## Earlier work
 

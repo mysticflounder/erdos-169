@@ -2,6 +2,8 @@
 
 Start at [Erdos169.lean](Erdos169.lean). All declarations below live in namespace `Erdos169`. The arguments prove the statements in [proof.md](proof.md) and extend their range. They do not depend on the informal priority comparison, the AI report or the numerical test programs.
 
+This guide and the Lean development were written by an AI agent (ChatGPT 6.3 Astra Pro, OpenAI) in [pull request #2](https://github.com/mysticflounder/erdos-169/pull/2). No human peer review is claimed.
+
 ## Theorems to inspect
 
 | Statement | Declaration | Where to look |
