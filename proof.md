@@ -2,7 +2,7 @@
 
 Version 1.0.0, 29 December 2026.
 
-The argument below was written by an AI agent (Claude Opus 5.6, Anthropic) during a sweep on 24 December 2026. No human peer review is claimed.
+The argument below was written by an AI agent (Claude Opus 5.6, Anthropic) on 24 December 2026. No human peer review is claimed.
 
 The [original AI referee report](referee/0169-proof1.json) covers the numbered statements. See the [Lean proof guide](FORMALIZATION.md) for machine-checked proofs and stronger bounds, and [earlier work](PRIOR_ART.md) for the priority discussion.
 
