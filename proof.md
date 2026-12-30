@@ -1,6 +1,6 @@
 # Problem 169: f(k) ≥ (1 − o(1)) log W(k)
 
-Version 1.0.0, 29 December 2026.
+Version 1.0.0, 29 December 2026. [doi:10.5281/zenodo.25776355](https://doi.org/10.5281/zenodo.25776355)
 
 The argument below was written by an AI agent (Claude Opus 5.6, Anthropic) on 24 December 2026. No human peer review is claimed.
 
