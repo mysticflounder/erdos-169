@@ -1,6 +1,6 @@
 # Problem 169: f(k) ≥ (1 − o(1)) log W(k)
 
-Version 1.0.1, 29 December 2026. [doi:10.5281/zenodo.25776355](https://doi.org/10.5281/zenodo.25776355)
+Version 1.1.0, 30 December 2026. [doi:10.5281/zenodo.25776355](https://doi.org/10.5281/zenodo.25776355)
 
 The argument below was written by an AI agent (Claude Opus 5.6, Anthropic) on 24 December 2026. No human peer review is claimed.
 
@@ -26,11 +26,16 @@ liminf_{k→∞} f(k)/log W_r(k) ≥ 1/(r−1).
 The trivial constants, from taking the colour class with the largest harmonic
 sum, are 1/2 and 1/r.
 
-The two-colour statements are not new: D. Bailey McDonough proved liminf
-f(k)/log W(k) ≥ 1 on 29 November 2026, and J. Nistal and Dugongue have error
-terms of order k^{−1/4} and k^{−1/2}. By the deductions in
-[earlier work](PRIOR_ART.md), earlier modular sieves also give Theorem 1 for
-r ≥ 3 and Theorem 3. That file compares all sources found.
+The two-colour statements are not new: D. Bailey McDonough [3] proved liminf
+f(k)/log W(k) ≥ 1 on 29 November 2026, and J. Nistal [4] and the GitHub user
+Dugongue [5] have error terms of order k^{−1/4} and k^{−1/2}. Version 2 of
+B. L. Koch's preprint [7] also has an error term of order k^{−1/2}. By the
+deductions in [earlier work](PRIOR_ART.md), earlier modular sieves also give
+Theorem 1 for r ≥ 3 and Theorem 3. In particular the lower limit for r ≥ 2
+colours follows from Lemmas 1 and 2 and Section 4 of Koch's first version [6],
+and Theorem 1 of A. Henriksson [8] implies Theorem 1 for G = 2 and 3. That file
+compares all
+sources found, among them A. S. Donahue [9].
 
 **Theorem 3 (product bound).** Let r_k(N) be the largest size of a k-AP-free
 subset of {1,…,N}. Let G ≥ 2, k ≥ 16G⁴ and N₁, N₂ ≥ 1 be integers, and set M = ⌈G N₁/(G−1)⌉. Then
@@ -177,14 +182,34 @@ choice |Z*| ≥ (1 − 1/(2G)) r_k(N₂). The set S of Lemma 1 lies in
    terms in the model contribute about (1/2 + 1/4 + 1/8 + …) log N = log N.
    This calculation does not rule out an improvement.
 
-## 5. Sources and machine check
+## 5. References and machine check
 
-- A. Walker, *Integer sets of large harmonic sum which avoid long arithmetic
-  progressions*, arXiv:2203.06045v2, Proposition 1.1 and Theorem 1.2: the
-  classical digit construction. Not used in the proof above.
-- J. Fox and Z. Hunter, *Three-color van der Waerden numbers grow
-  super-exponentially*, arXiv:2606.02541v1, Lemmas 2.10 and 4.1: a sparse set
-  meeting every wrapping k-AP in a cyclic group of prime order, and product
-  colourings. Lemma 1 is close in spirit; the proof above is self-contained.
+1. A. Walker, *Integer sets of large harmonic sum which avoid long arithmetic
+   progressions*, arXiv:2203.06045v2, Proposition 1.1 and Theorem 1.2: the
+   classical digit construction. Not used in the proof above.
+2. J. Fox and Z. Hunter, *Three-color van der Waerden numbers grow
+   super-exponentially*, arXiv:2606.02541v1, Lemmas 2.10 and 4.1: a sparse set
+   meeting every wrapping k-AP in a cyclic group of prime order, and product
+   colourings. Lemma 1 is close in spirit; the proof above is self-contained.
+3. D. B. McDonough, Lean development `erdos169-effective-lower-bounds`, in the
+   GitHub repository darbybailey/open-math-agents at commit c237fd9
+   (29 November 2026), <https://github.com/darbybailey/open-math-agents/tree/c237fd9c46ff1fa6b27bf0bd0a0fc50fad8217b0/erdos169-effective-lower-bounds>.
+4. J. Nistal, *Harmonic sums at the van der Waerden scale*, aiXiv:2612.05115v1
+   (15 December 2026), <https://aixiv.online/abs/2612.05115>.
+5. Dugongue (GitHub user), `ErdosDirect/HarmonicProgressions.md` in the
+   repository Dugongue/MathProofs at commit 8e1ae9b (21 December 2026),
+   <https://github.com/Dugongue/MathProofs/blob/8e1ae9b962a306a97629777ba8a199647e0fd7cf/ErdosDirect/HarmonicProgressions.md>.
+6. B. L. Koch, *Harmonic Sums and van der Waerden Numbers in Erdős Problem 169*,
+   version 1.0 (30 November 2026), doi:10.5281/zenodo.24697572.
+7. B. L. Koch, *Harmonic sums without long progressions*, version 2.0
+   (27 December 2026), doi:10.5281/zenodo.25686831.
+8. A. Henriksson, *169* (a Zenodo record on Erdős problem 169), version 1
+   (9 December 2026), doi:10.5281/zenodo.25023020.
+9. A. S. Donahue, *Sharp All-k Uniform Interval Doubling and Binary-Tree Cantor
+   Packing for r_k(N)*, version 1.0.1 (15 December 2026),
+   doi:10.5281/zenodo.25241427.
+
+Machine check:
+
 - `check_product.c` tests Lemma 1 exhaustively on single instances; see the
   file header. It is a sanity check and is not used in the proof.

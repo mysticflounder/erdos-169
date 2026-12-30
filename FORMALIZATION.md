@@ -2,22 +2,79 @@
 
 Start at [Erdos169.lean](Erdos169.lean). All declarations below live in namespace `Erdos169`. The arguments prove the statements in [proof.md](proof.md) and extend their range. They do not depend on the informal priority comparison, the AI report or the numerical test programs.
 
-This guide and the Lean development were written by an AI agent (ChatGPT 6.3 Astra Pro, OpenAI) in [pull request #2](https://github.com/mysticflounder/erdos-169/pull/2). No human peer review is claimed.
+This guide and the Lean development were written by an AI agent (ChatGPT 6.3 Astra Pro, OpenAI) in [pull request #2](https://github.com/mysticflounder/erdos-169/pull/2). The section [Statements proved in Lean](#statements-proved-in-lean) and the theorem numbers in the table were written by an AI agent (Claude Opus 5.5, Anthropic) on 30 December 2026, from the Lean statements. No human peer review is claimed.
+
+## Statements proved in Lean
+
+The numbering continues that of [proof.md](proof.md). Each statement below follows from the Lean declarations named after it.
+
+*Notation.* Let k ≥ 1. A set A ⊆ ℕ is *k-AP-free* if it contains no x, x+d, …, x+(k−1)d with d ≥ 1. For M ≥ 1 and A, Z ⊆ ℕ let
+
+    B_M(A, Z) = {x ∈ ℕ : x mod M ∈ A and ⌊x/M⌋ ∈ Z},
+
+the union of the blocks zM + A over z ∈ Z. For an integer G ≥ 2, an *admissible input* (for G and k) is a tuple (M, N, A, Z) of integers 0 < N ≤ M with M ≤ (M−N)G, a k-AP-free A ⊆ [0, N) and a k-AP-free Z ⊆ ℕ. Let rₖ(n) be the largest size of a k-AP-free subset of [0, n); by `rk_one_based` it is also the largest size of a k-AP-free subset of {1, …, n}, as in Theorem 3. Put M_G(n) = ⌈Gn/(G−1)⌉, and let Wᵣ(k) be the least n such that every r-colouring of [0, n) has a monochromatic k-AP (it exists by `isVDW_W`).
+
+**Theorem 4 (exact threshold for the prime-power rule).** Let G ≥ 2 and k ≥ 3. For each prime ℓ ≤ 2G let Pℓ be the least power of ℓ with Pℓ ≥ 4G², and put
+
+    T(G) = max over 2 ≤ q < G of q · (min over primes ℓ dividing q of (Pℓ − 1)),
+
+with T(G) = 0 when G = 2. For residues c = (cℓ) and Z ⊆ ℕ let Z_c = {z ∈ Z : z ≢ cℓ (mod Pℓ) for every prime ℓ ≤ 2G}.
+
+1. If k > T(G), then B_M(A, Z_c) is k-AP-free for every admissible input (M, N, A, Z) and every choice of c.
+2. If k ≤ T(G), then B_M(A, Z_c) contains a k-AP for some admissible input (M, N, A, Z) and some choice of c.
+
+Moreover T(3) = 126. (`exact_threshold`, `threshold_three`)
+
+**Theorem 5 (one periodic rule for all k ≥ 1024G²).** Let G ≥ 2. There are an integer R ≥ 1 and a set B ⊆ [0, R) with 3G·|B| ≤ R such that the following holds. For every k ≥ 1024G², every admissible input (M, N, A, Z) and every t ∈ ℕ, the set B_M(A, {z ∈ Z : (z+t) mod R ∉ B}) is k-AP-free. (`quadratic_pattern`)
+
+**Theorem 6 (a translate that keeps weight and the block 0).** Let G ≥ 2 and R ≥ 1, and let B ⊆ ℕ be finite with 3G·|B| ≤ R. For every finite Z ⊆ ℕ and every function w : ℕ → [0, ∞) there is t ∈ [0, R) with t ∉ B and
+
+    Σ over z ∈ Z with (z+t) mod R ∉ B of w(z)  ≥  (1 − 1/(2G)) · Σ over z ∈ Z of w(z).
+
+Since t ∉ B, the block z = 0 is kept. (`weighted_avoid`)
+
+**Theorem 7 (inputs that require deletions).** Let G ≥ 3 and k ≥ G. Put q = G−1, M = qG, N = q(G−1), A = {0, G, 2G, …, (q−1)G} and Z = [0, k−1). Then (M, N, A, Z) is an admissible input, |Z| = k−1, and every finite W ⊆ ℕ for which B_M(A, W) is k-AP-free satisfies
+
+    |Z \ W| ≥ ⌊(k−1)/⌈k/q⌉⌋.
+
+(`whole_block_obstruction`)
+
+**Theorem 8 (order of the loss at k = 1024G²).**
+
+1. Let G ≥ 3 and k = 1024G². There is an admissible input (M, N, A, Z) with Z finite and |Z| = k−1 such that every finite W ⊆ ℕ for which B_M(A, W) is k-AP-free satisfies |Z \ W| ≥ G−2 and |Z| ≤ 3072G·|Z \ W|.
+2. Let G ≥ 2 and k ≥ 1024G². For every admissible input (M, N, A, Z) with Z finite there is W ⊆ Z such that B_M(A, W) is k-AP-free and 2G·|Z \ W| ≤ |Z|.
+
+(`whole_block_loss_lower`, `whole_block_loss_upper`)
+
+**Theorem 9 (product bounds).** Let n, m ≥ 0 be integers.
+
+1. If G ≥ 2, n ≥ 1 and k ≥ min(4G⁴, 1024G²), then (2G−1)·rₖ(n)·rₖ(m) ≤ 2G·rₖ(M_G(n)·m). (`product_bound` for k ≥ 4G⁴, `quadratic_product` for k ≥ 1024G²)
+2. If G ≥ 5 and k ≥ min(4G⁴, 1024G²), then ((G−3)(2G−1) − 2G)·rₖ(n)·rₖ(m) ≤ (G−3)·2G·rₖ(nm). (`exact_scale_quartic` for k ≥ 4G⁴, `quadratic_exact_scale` for k ≥ 1024G²)
+3. For every k ≥ 1, with s = ⌊√k⌋, (s − 64)·rₖ(n)·rₖ(m) ≤ s·rₖ(nm). (`sqrt_product`)
+
+**Theorem 10 (harmonic bound in the larger range).** Let G ≥ 2, r ≥ 2 and k ≥ min(4G⁴, 1024G²). Then
+
+    f(k) ≥ (log(Wᵣ(k) − 1) − 1) / (r − 1 + 2/G).
+
+(`harmonic_bound`)
 
 ## Theorems to inspect
+
+The table lists the 21 declarations whose axioms the [audit](Audit.lean) checks.
 
 | Statement | Declaration | Where to look |
 | --- | --- | --- |
 | Lemma 1 at k ≥ 4G⁴ | `lemma_one` | [Results](Erdos169/Results.lean) |
-| The precise last failing length | `exact_threshold`, `threshold_three` | [Threshold](Erdos169/Threshold.lean) |
-| Theorem 1, its improved range, and Corollary 2 | `theorem_one`, `harmonic_bound`, `corollary_two` | [Results](Erdos169/Results.lean) |
+| Theorem 4: the exact threshold, and T(3) = 126 | `exact_threshold`, `threshold_three` | [Threshold](Erdos169/Threshold.lean) |
+| Theorem 1, Theorem 10 (its larger range), and Corollary 2 | `theorem_one`, `harmonic_bound`, `corollary_two` | [Results](Erdos169/Results.lean) |
 | Lower limits for r ≥ 2 and r = 2 | `multicolour_liminf`, `two_colour_liminf` | [Results](Erdos169/Results.lean) |
-| Theorem 3 and its quartic improvement | `theorem_three`, `product_bound`, `rk_one_based` | [Product](Erdos169/Product.lean) |
-| One pattern for every k ≥ 1024G² | `quadratic_pattern` | [Quadratic](Erdos169/Quadratic.lean) |
-| A translate retaining weight and sparing zero | `weighted_avoid` | [Translate](Erdos169/Translate.lean) |
-| Inputs requiring deletions | `whole_block_obstruction` | [Obstruction](Erdos169/Obstruction.lean) |
-| Matching order of loss at k = 1024G² | `whole_block_loss_lower`, `whole_block_loss_upper` | [Loss](Erdos169/Loss.lean) |
-| Quadratic product and exact output length | `quadratic_product`, `quadratic_exact_scale`, `sqrt_product` | [Quadratic](Erdos169/Quadratic.lean) |
+| Theorem 3, Theorem 9 (parts 1 and 2 for k ≥ 4G⁴), and r_k on {1, …, n} | `theorem_three`, `product_bound`, `exact_scale_quartic`, `rk_one_based` | [Product](Erdos169/Product.lean) |
+| Existence of Wᵣ(k) | `isVDW_W` | [VDW](Erdos169/VDW.lean) |
+| Theorem 5 | `quadratic_pattern` | [Quadratic](Erdos169/Quadratic.lean) |
+| Theorem 6 | `weighted_avoid` | [Translate](Erdos169/Translate.lean) |
+| Theorem 7 | `whole_block_obstruction` | [Obstruction](Erdos169/Obstruction.lean) |
+| Theorem 8 | `whole_block_loss_lower`, `whole_block_loss_upper` | [Loss](Erdos169/Loss.lean) |
+| Theorem 9 (parts 1 and 2 for k ≥ 1024G², and part 3) | `quadratic_product`, `quadratic_exact_scale`, `sqrt_product` | [Quadratic](Erdos169/Quadratic.lean) |
 
 ## Definitions and conventions
 
@@ -63,4 +120,4 @@ To obtain the product inequality at length nm, crop ⌈n/G⌉ positions when n �
 
 ## Reproduction and trust
 
-Lean and Mathlib are pinned to v4.24.0 in [lean-toolchain](lean-toolchain), [lakefile.toml](lakefile.toml) and [lake-manifest.json](lake-manifest.json). Follow the [build instructions](README.md#verification). The [check script](scripts/check.sh) runs `lake build` and `lake env lean Audit.lean`. The [audit](Audit.lean) prints transitive axiom dependencies for 20 declarations. The script requires the expected list of `propext`, `Classical.choice` and `Quot.sound` for each. The Lean files use no proof holes, custom axioms or native decision procedures.
+Lean and Mathlib are pinned to v4.24.0 in [lean-toolchain](lean-toolchain), [lakefile.toml](lakefile.toml) and [lake-manifest.json](lake-manifest.json). Follow the [build instructions](README.md#verification). The [check script](scripts/check.sh) runs `lake build` and `lake env lean Audit.lean`. The [audit](Audit.lean) prints transitive axiom dependencies for 21 declarations, those in the table above. The script requires the expected list of `propext`, `Classical.choice` and `Quot.sound` for each. The Lean files use no proof holes, custom axioms or native decision procedures.

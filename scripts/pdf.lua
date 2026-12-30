@@ -5,7 +5,8 @@
 --    date line of proof.md) to the title block, so the date has one source.
 -- 3. Start each part (level-1 heading) after the first on a new page.
 -- 4. Give wide tables column widths in proportion to their longest cells,
---    so that LaTeX wraps them inside the margins.
+--    and each column room for its longest word, so that LaTeX wraps them
+--    inside the margins.
 local base
 
 local function text_length(blocks)
@@ -13,20 +14,36 @@ local function text_length(blocks)
   return utf8.len(s) or #s
 end
 
+-- Length of the longest word (Str or Code element) in a cell.
+local function word_length(blocks)
+  local n = 0
+  local function count(s) n = math.max(n, utf8.len(s) or #s) end
+  pandoc.Blocks(blocks):walk({
+    Str = function(el) count(el.text) end,
+    Code = function(el) count(el.text) end,
+  })
+  return n
+end
+
 local function widen(tbl)
-  local longest = {}
-  for i = 1, #tbl.colspecs do longest[i] = 1 end
+  local longest, word = {}, {}
+  for i = 1, #tbl.colspecs do longest[i] = 1; word[i] = 1 end
   local function scan(rows)
     for _, row in ipairs(rows) do
       for i, cell in ipairs(row.cells) do
         if longest[i] then
           longest[i] = math.max(longest[i], text_length(cell.contents))
+          word[i] = math.max(word[i], word_length(cell.contents))
         end
       end
     end
   end
   scan(tbl.head.rows)
   for _, body in ipairs(tbl.bodies) do scan(body.body) end
+  -- A column is at least wide enough for its longest word, with some room.
+  for i = 1, #longest do
+    longest[i] = math.max(longest[i], 1.6 * word[i])
+  end
   local total = 0
   for _, l in ipairs(longest) do total = total + l end
   if total > 90 then

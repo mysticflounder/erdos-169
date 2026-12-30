@@ -12,6 +12,7 @@ open Erdos169
 #print axioms multicolour_liminf
 #print axioms two_colour_liminf
 #print axioms theorem_three
+#print axioms product_bound
 #print axioms rk_one_based
 #print axioms isVDW_W
 #print axioms harmonic_bound

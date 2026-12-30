@@ -1,6 +1,6 @@
 # Erdős problem 169 · whole-block deletion and reciprocal sums
 
-Version 1.0.1, 29 December 2026. [doi:10.5281/zenodo.25776355](https://doi.org/10.5281/zenodo.25776355)
+Version 1.1.0, 30 December 2026. [doi:10.5281/zenodo.25776355](https://doi.org/10.5281/zenodo.25776355)
 
 **Partial result.** For each fixed r ≥ 2 we prove
 
@@ -40,7 +40,7 @@ lake exe cache get $(awk '/^import Mathlib/{print $2}' Erdos169/*.lean | sort -u
 bash scripts/check.sh
 ```
 
-The toolchain and dependencies are pinned. The check builds the library and inspects the transitive axioms of 20 results. The [CI workflow](.github/workflows/check.yml) runs the same two commands on every push to main. No human peer review is claimed.
+The toolchain and dependencies are pinned. The check builds the library and inspects the transitive axioms of 21 results. The [CI workflow](.github/workflows/check.yml) runs the same two commands on every push to main. No human peer review is claimed.
 
 ## Earlier work
 
