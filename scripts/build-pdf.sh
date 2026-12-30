@@ -3,10 +3,10 @@
 # paper/erdos-169.pdf with pandoc and LuaLaTeX.
 # Needs pandoc 3.1 or later, LuaLaTeX, and the fonts STIX Two Text, STIX Two Math,
 # Menlo and JuliaMono (the fallback for the subscript letters ₖ and ᵣ).
-# Relative links become links to this repository at REF (default v1.0.0).
+# Relative links become links to this repository at REF (default v1.0.1).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-REF=${REF:-v1.0.0}
+REF=${REF:-v1.0.1}
 mkdir -p paper
 pandoc proof.md FORMALIZATION.md -f gfm --standalone \
   --lua-filter scripts/pdf.lua \
