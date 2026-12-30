@@ -44,7 +44,7 @@ The toolchain and dependencies are pinned. The check builds the library and insp
 
 ## Earlier work
 
-The two-colour estimates have predecessors. The r-colour lower limit also follows from Lemmas 1 and 2 and Section 4 of [Koch's note](https://doi.org/10.5281/zenodo.24697572). Earlier modular sieves also yield the original finite multicolour and numerical product bounds by the deductions in [Earlier work](PRIOR_ART.md). We make no priority claim for those consequences. The [novelty discussion](https://github.com/mysticflounder/erdos-169/issues/1) distinguishes the preservation property from the inequalities and records the limits of the search.
+The two-colour estimates have predecessors. The r-colour lower limit also follows from Lemmas 1 and 2 and Section 4 of [Koch's note](https://doi.org/10.5281/zenodo.24697572). Earlier modular sieves also yield the original finite multicolour and numerical product bounds by the deductions in [Earlier work](PRIOR_ART.md). We make no priority claim for those consequences. A second search found no source stating the whole-block deletion results. Some special cases of the later bounds follow from earlier work; [Earlier work](PRIOR_ART.md#the-whole-block-deletion-results) lists them. The [novelty discussion](https://github.com/mysticflounder/erdos-169/issues/1) distinguishes the preservation property from the inequalities and records the limits of the search.
 
 ## Licence
 

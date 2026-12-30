@@ -67,7 +67,7 @@ These two cases prove the numerical claim. They permit swapping factors, shiftin
   - Theorem 1 is the two-colour unit lower limit. Lemma 2 is a product lemma for a radix p ≡ 1 modulo lcm(1,…,⌈2/η⌉), for k large in terms of η.
   - Applied to a colour class of density at least 1/r, Lemmas 1 and 2 and Section 4 give liminf f(k)/log Wᵣ(k) ≥ 1/(r−1). Koch does not state this.
   - PROVEN: checked by two AI agents.
-- B. L. Koch, [Zenodo 10.5281/zenodo.25686831, Dec 27, version 2.0](https://doi.org/10.5281/zenodo.25686831). Later than the original proof. Two colours, f(k) ≥ (1 − O(k^(−1/2))) log W(k). Not checked here.
+- B. L. Koch, [Zenodo 10.5281/zenodo.25686831, Dec 27, version 2.0](https://doi.org/10.5281/zenodo.25686831). Later than the original proof. Two colours, f(k) ≥ (1 − O(k^(−1/2))) log W(k). Its Lemma 2 is compared with the whole-block deletion results below.
 - A. S. Donahue, [Zenodo 10.5281/zenodo.25241427, Dec 15, version 1.0.1](https://doi.org/10.5281/zenodo.25241427), filed under Erdős #142.
   - Theorem thm:cantorM, writing L for its multiplier: if L ≥ 2, k ≥ L+2, d ≥ 0, 1 ≤ m ≤ 2^d and L·m·(k−1)^d ≤ (k−1−L)(k−2)^d, then (mL+1)·rₖ(N) ≤ (m+1)·rₖ(LN) for every N ≥ 1.
   - Applied at most G times, it gives Theorem 3 whenever ⌈GN₁/(G−1)⌉ ≤ (4G²)^G. Together with quartic_sieve_transfer this is a second route to all of Theorem 3.
@@ -86,9 +86,36 @@ There is also a route to a relative error of order 1/√k for rₖ(nm) via earli
 
 In [Dugongue’s construction](https://github.com/Dugongue/MathProofs/blob/8e1ae9b962a306a97629777ba8a199647e0fd7cf/ErdosDirect/HarmonicProgressions.md#L25-L63), translate each modular hitting set uniformly within its modulus. Hitting every unit-step progression of the required length is preserved. Each dyadic band D lies in an interval of length O(n/D). Each prime in that band therefore costs O(rₖ(n) log k/k) in expectation, using the pointwise deletion bound O(D log k/k) inside the band. There are O(Q/log Q) pairs of a band and a prime by the elementary prime counting bound. The surviving alphabet is modularly k-AP-free, so multiply by the upper extremizer at radix b≤n. For smaller n, O(Q) base-p digits suffice as in the small-input case above. Thus the feature to evaluate separately is the **universal whole-block guarantee**, including its lower bound.
 
+## The whole-block deletion results
+
+A second search, on 29 December, looked for the results of the [Lean development](FORMALIZATION.md) beyond the original bounds. No source found states any of them. Some special cases follow from earlier work, as noted below. Each comparison and each deduction below is CONJECTURED: it was made by one AI agent and not audited.
+
+- **Exact threshold** ([Threshold](Erdos169/Threshold.lean)). No source states a threshold, or a failure statement, for a block-index deletion rule. The values T(3), …, T(15) are not in OEIS. Exact progression lengths are known for other digit rules, with proofs that count forbidden points on the orbit of a rational step:
+  - A. Walker and A. Walker, [arXiv:1809.02430v1, Thm. 1.1](https://arxiv.org/abs/1809.02430): one digit value omitted at every position;
+  - A. Ferudun, [Zenodo 10.5281/zenodo.23601470](https://doi.org/10.5281/zenodo.23601470), Thm. 1: digits in an interval, at finite depth;
+  - A. S. Donahue, [Zenodo 10.5281/zenodo.25241429](https://doi.org/10.5281/zenodo.25241429), thm:prime: the multiples of k removed from [1, k(k−1)].
+
+  McDonough's [exclude_with_dirichlet](https://github.com/darbybailey/open-math-agents/blob/45fe72e259d501c2e3827b128f33651f6901907f/erdos169-effective-lower-bounds/Erdos169Progress.lean#L343-L358) is a low-digit analogue of the sufficient direction. Its length condition (pʰ−1)q < k has the same form as k > T(G).
+- **One periodic rule for k ≥ 1024G²** ([Quadratic](Erdos169/Quadratic.lean)). Not found for block indices.
+  - The closest is Lemma 2 of Koch's [version 2](https://doi.org/10.5281/zenodo.25686831), posted on 27 December, after pull request #2 was opened on 26 December. For sufficiently large k it deletes a fraction of order 1/√k of the alphabet digits, partly by a random periodic hitting set, so that every modular k-progression lifts. Its constants are not given, and the deleted digits depend on the alphabet.
+  - @marksbuild's [good_digits](https://github.com/lefttosolve2/open-math-agents/blob/8ee9c754ba5f8b69b7fc144866f0dac8b1ff25e0/proofs/erdos-169.R1.H1.lean#L969-L999) (20 December) is a low-digit analogue. It builds one pattern valid for every k ≥ 4ᵗ, with loss at most 505/2ᵗ, at prime radices of at least 8ᵗ. McDonough's thin_transfer is a further low-digit analogue.
+  - Fox and Hunter's Lemma 2.10 (see above) gives a cyclic hitting set of density O(ε) for k > 3^(1/ε).
+- **Order of the loss** ([Loss](Erdos169/Loss.lean)). Not found. The only lower bound on a product loss found is Donahue's thm:ceiling, in the paper with thm:cantorM. It holds for every construction and is of order 1/k. Loss gives 1/(3072G) = 1/(96√k) at k = 1024G², for whole-block deletion only. The closest work on whole-block deletion is on exact point hitting numbers, in [laurits-rognerud/progression-hitting-sets](https://github.com/laurits-rognerud/progression-hitting-sets/tree/815e579d98a702aa9ed66189a3a3ba96d1e9802c), on boards of length about k².
+- **Exact-length product bound** (sqrt_product; s = ⌊√k⌋). The order 1/√k is not new for sufficiently large k. It follows from Lemma 2 of Koch's version 2 by cropping the alphabet and lifting the digits; Koch does not state it. See also the route in the previous section. Partial results:
+  - one application of Donahue's thm:cantorM gives rₖ(nm) ≥ (1−64/s) rₖ(n) rₖ(m) when min(n,m) is at most about 32√k to 64√k;
+  - Fox and Hunter's Cor. 2.3 gives rₖ(nm) ≥ (1−2t/k) rₖ(n) rₖ(m) when nm ≤ (k/2)ᵗ. With t = ⌊32k/s⌋ this is the bound with constant 64, for every nm ≤ (k/2)^⌊32k/s⌋;
+  - V. Taranchuk, [arXiv:1711.04183v2, Cor. 2.1](https://arxiv.org/abs/1711.04183), gives rₖ(nk) ≥ rₖ(k) rₖ(n) for prime k.
+
+  The constant 64 for all n, m and k was not found.
+- **The larger range k ≥ min(4G⁴, 1024G²)** of the harmonic and product bounds.
+  - For G = 2 the product bound follows with no loss from the classical product at radix 2n−1, for every k ≥ 3.
+  - For 6 ≤ G ≤ 46 the product bound on its whole range follows from McDonough's thin_transfer, applied with the larger factor as the alphabet, together with Fox and Hunter's Cor. 2.3 for small factors. This rests on the statement of thin_transfer, which was not rebuilt here. Not covered: k in [324, 607) at G = 3, [1024, 1253) at G = 4, [2500, 3041) at G = 5, and from 1024G² up to between about 19G³ and 27G³ for G ≥ 47 (computed up to G = 50).
+  - Henriksson covers G = 2 and 3 for the harmonic bound. McDonough's thin_transfer, applied to each colour class, covers it from about 70G³ for two colours and 230G³ for three. Not covered: for G ≥ 4, the band from min(4G⁴, 1024G²) up to those values; for G = 4 this includes k from 1024 to 4095.
+  - Lemma 2 of Koch's version 2 gives the order f(k) ≥ (log Wᵣ(k)−O(1))/(r−1+O(k^(−1/2))) for sufficiently large k, with constants not given. Nistal gives two colours, with error of order k^(−1/4).
+
 ## Search coverage
 
-The searches covered:
+Both searches covered:
 - the local library;
 - arXiv, Hexagon and Project Diderot;
 - GitHub, erdosproblems.com (the problem page, the forum thread and the proof claims) and the Plasma AI wiki;
@@ -102,5 +129,8 @@ Papers judged from metadata only:
 - Riddell (1969): no full-text link.
 - Gerver and Ramsey (1979): not retried after the refusal for Gerver.
 - Abbott and Liu (1972): not attempted.
+- Behrend (1946): the host's bot check; its zbMATH review was read.
+
+Ortega's UPC dissertation was not opened. Elsholtz and Roth, arXiv:2611.40206v1, was judged from its abstract. For Walker and Walker the arXiv version 1 was read, not the refereed version in the American Mathematical Monthly.
 
 Wróblewski (1984) and 14 further papers were judged from their abstracts, which concern other questions: fixed small k, upper bounds for rₖ(N), and lower bounds for Wᵣ(k).
